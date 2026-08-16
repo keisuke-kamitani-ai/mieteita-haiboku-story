@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>見えていた敗北 — 一九四一年、計算は正しかった</title>
+<meta name="description" content="総力戦研究所にいた一人の回想。序章と全二十四章、およそ十六分の読み物。" />
+<meta name="theme-color" content="#C9BFA3" />
+
+<meta property="og:type" content="article" />
+<meta property="og:title" content="見えていた敗北" />
+<meta property="og:description" content="計算は、正しかった。通らなかっただけだ。" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+
+<style>
+  html, body, #root { margin: 0; padding: 0; min-height: 100%; }
+  body {
+    background: #C9BFA3;
+    -webkit-text-size-adjust: 100%;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+                 "Yu Gothic", Meiryo, system-ui, sans-serif;
+  }
+  /* 一九四一年の章は明朝で組む。serif の解決順を指定しておく */
+  :root {
+    --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP",
+              "Source Han Serif JP", serif;
+  }
+  [style*="serif"] { font-family: var(--mincho) !important; }
+  button { -webkit-tap-highlight-color: transparent; }
+  input[type="range"] { touch-action: manipulation; }
+  #boot {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: #C9BFA3; color: #4E5878; font-size: 12px; letter-spacing: 0.4em;
+  }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="boot">読み込んでいます</div>
+
+  <noscript>
+    <p style="padding:2rem;color:#222C4A;font-size:14px;line-height:2;">
+      このページは JavaScript が必要です。ブラウザの設定で有効にしてください。
+    </p>
+  </noscript>
+
+  <script>
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        var b = document.getElementById("boot");
+        if (b) b.remove();
+      }, 400);
+    });
+  </script>
+
+  <script type="text/babel" data-presets="react" src="./app.jsx"></script>
+</body>
+</html>
