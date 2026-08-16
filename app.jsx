@@ -248,7 +248,7 @@ function Chapter({ ch, index, total, onNext, onBack, ready = true, cta, children
             </div>
           )}
 
-          {children}
+          {!ch.bodyFirst && children}
 
           {ch.body && ch.body.map((t, i) => (
             <p key={i} className="mb-6" style={{
@@ -261,6 +261,8 @@ function Chapter({ ch, index, total, onNext, onBack, ready = true, cta, children
               {t}
             </p>
           ))}
+
+          {ch.bodyFirst && <div className="mt-8">{children}</div>}
         </div>
       </div>
 
@@ -274,7 +276,7 @@ function Chapter({ ch, index, total, onNext, onBack, ready = true, cta, children
               fontSize: 12, letterSpacing: "0.3em",
               animation: "s-fade 900ms 800ms both",
             }}>
-            {cta || ch.cta || "つづく"}
+            {cta || ch.cta || (index + 1 >= total ? "読み終える" : "つづく")}
             <span style={{ animation: "s-nudge 2s ease-in-out infinite" }}>▸</span>
           </button>
         ) : (
@@ -886,16 +888,16 @@ const CHAPTERS = [
     ],
   },
   {
-    era: 2026, n: 15, title: "二つの上限", visual: "bottleneck",
+    era: 2026, n: 15, title: "二つの上限", visual: "bottleneck", bodyFirst: true,
     body: [
-      "計算が速くなると、それまで見えなかったものが見えてくる。まずこれである。",
+      "計算が速くなると、それまで見えなかったものが見えてくる。",
       "船が何隻造れるかは、二つの数で決まる。鉄から造れる量と、船台で組める量だ。実際に出来上がるのは、そのうち小さいほうにすぎない。",
       "私が書き換えていたのは、前者だけであった。造船へ一割も回せば、鉄から造れる量は船台の能力をとうに追い越している。そこから先は、鉄をいくら積み増したところで一隻も増えない。",
       "造れる船の数を決めていたのは、終始、船台のほうであった。私が書き改めていたのはもう一方の数字であり、そちらは結果に何ひとつ影響していない。",
     ],
   },
   {
-    era: 2026, n: 16, title: "山", visual: "hill",
+    era: 2026, n: 16, title: "山", visual: "hill", bodyFirst: true,
     body: [
       "では、鉄の割り振りをどこに定めるのが最も良いのか。",
       "総当たりで解く。五分刻みに十八通り、それぞれについて四年ぶんを最後まで走らせ、石油の尽きるまでの月数を測る。人の手なら何十年もかかる計算が、いまは数えるほどの時間で済む。",
@@ -961,11 +963,11 @@ const CHAPTERS = [
     body: [],
   },
   {
-    era: 2026, n: 24, title: "平時", visual: "peace",
+    era: 2026, n: 24, title: "平時", visual: "peace", bodyFirst: true,
     body: [
       "では、いまの私たちは何をすればよいのか。",
       "答えは、危機が来てから分析を始めるのでは遅い、という一点に尽きる。分析そのものは速くなった。速くならなかったのは、その分析を聞いてもらうために要るもののほうである。",
-      "そしてそれは、数字を出す側だけの話ではない。受け取る側にも、平時にしか整えられないものがある。",
+      "まず、数字を出す側にできることがある。",
     ],
   },
 ];
@@ -1267,11 +1269,22 @@ function PeaceTime() {
   let n = 0;
   return (
     <div className="mb-8">
-      {GROUPS.map((g) => {
+      {GROUPS.map((g, gi) => {
         const shown = g.items.filter(() => n++ < t);
         if (!shown.length) return null;
         return (
           <div key={g.side} className="mb-7">
+            {gi === 1 && (
+              <p className="mb-7" style={{
+                color: P26.text, fontSize: 15, lineHeight: 2.4,
+                animation: "s-rise 700ms both",
+              }}>
+                だが、この二つを積み上げてもまだ足りない。
+                あの夏の私たちは、二つとも果たしていたからである。
+                具体的な数字を出し、根拠を添えて提出した。それでも通らなかった。
+                足りていなかったのは、受け取る側にしか整えられないもののほうである。
+              </p>
+            )}
             <div style={{ color: P26.dim, fontSize: 10, letterSpacing: "0.35em" }} className="mb-3">
               {g.side}
             </div>
@@ -1296,7 +1309,7 @@ function PeaceTime() {
       {t >= 6 && (
         <div style={{ animation: "s-rise 900ms both" }}>
           <p className="mb-6" style={{ color: P26.text, fontSize: 15, lineHeight: 2.4 }}>
-            経路を通しておく、とは要するに、受け取る側の用意のことである。
+            経路を通しておく、とは要するに、受け取る側の構えを整えることである。
             聞く者が、誰の見通しが当たってきたかを知っていること。悪い報せを運んだ者が損をしないこと。
             そして、何が起きたら退くかを、決める者が自分の口で先に言ってあること。
           </p>
